@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聚光灯 SPOTLIGHT STUDIO · 短剧制片台</title>
+<meta name="description" content="聚光灯短剧制片台：一句需求进，成片 MP4 出。剧本、分镜、素材、配音、字幕、合成全在本地跑完。">
+<meta property="og:title" content="聚光灯 SPOTLIGHT STUDIO · 短剧制片台">
+<meta property="og:description" content="一句需求进，成片 MP4 出。本地优先的 AI 短剧生产流水线。">
+<meta property="og:image" content="assets/home.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔦</text></svg>">
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#0f131b; --card:#141a24; --card2:#181f2b;
+    --line:#232c3b; --line2:#2c3648;
+    --txt:#e8edf6; --dim:#98a4b8; --dim2:#6f7c92;
+    --accent:#6ea8ff; --accent2:#a78bfa; --warm:#ffb454;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--txt);
+    font:15px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  h1,h2,h3{line-height:1.25;margin:0}
+  h2{font-size:26px;letter-spacing:.01em}
+  h3{font-size:17px}
+  p{margin:0}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,14,20,.78);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+  .brand .dot{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#2b3d63,#1a2437);border:1px solid var(--line2);font-size:14px}
+  .nav nav{display:flex;gap:22px;font-size:13.5px}
+  .nav nav a{color:var(--dim)}
+  .nav nav a:hover{color:var(--txt)}
+  @media(max-width:760px){.nav nav{display:none}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:84px 0 72px;border-bottom:1px solid var(--line)}
+  .hero::before{
+    content:"";position:absolute;inset:-30% -10% auto -10%;height:620px;
+    background:radial-gradient(560px 320px at 22% 30%,rgba(110,168,255,.20),transparent 60%),
+               radial-gradient(520px 300px at 78% 12%,rgba(167,139,250,.16),transparent 62%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.01em;margin:18px 0 0}
+  .hero h1 span{background:linear-gradient(100deg,#e9f0ff,#7fb0ff 55%,#bda6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{max-width:660px;margin-top:18px;font-size:17px;color:var(--dim)}
+  .hero .sub b{color:#dfe8f8;font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1px solid var(--line2);background:var(--card);color:var(--txt);font-size:14px;font-weight:600;transition:.18s}
+  .btn:hover{border-color:#3b4a63;transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,#4f86e6,#7a63d8);border-color:transparent;box-shadow:0 10px 26px rgba(79,134,230,.28)}
+  .btn.primary:hover{box-shadow:0 14px 32px rgba(79,134,230,.4)}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--dim2)}
+  .facts b{color:var(--txt);font-variant-numeric:tabular-nums}
+
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  section:nth-of-type(even){background:var(--bg2)}
+  .head{max-width:720px;margin-bottom:36px}
+  .head p{margin-top:10px;color:var(--dim)}
+
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:960px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:.18s}
+  .card:hover{border-color:var(--line2);background:var(--card2)}
+  .card .ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#1b2432;border:1px solid var(--line2);font-size:17px;margin-bottom:14px}
+  .card h3{margin-bottom:8px}
+  .card p{color:var(--dim);font-size:13.5px}
+  .card ul{margin:12px 0 0;padding-left:16px;color:var(--dim);font-size:13px}
+  .card li{margin:3px 0}
+
+  /* shots */
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+  .shot .cap{padding:13px 16px;font-size:13px;color:var(--dim)}
+  .shot .cap b{color:var(--txt);display:block;margin-bottom:2px;font-size:13.5px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{position:relative;padding:22px 22px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .step::before{counter-increment:s;content:"0" counter(s);font:700 12px/1 ui-monospace,monospace;color:var(--accent);letter-spacing:.1em}
+  .step h3{margin:12px 0 6px;font-size:16px}
+  .step p{color:var(--dim);font-size:13.5px}
+
+  /* styles */
+  .styles{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+  @media(max-width:900px){.styles{grid-template-columns:repeat(4,1fr)}}
+  .sty{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+  .sty img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .sty span{display:block;padding:7px 8px;font-size:11.5px;color:var(--dim);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* table */
+  .tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .tbl th,.tbl td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  .tbl th{color:var(--dim2);font-weight:500;font-size:12px;letter-spacing:.04em;background:#111721}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td:first-child{color:var(--txt);white-space:nowrap}
+  .tbl td:last-child{color:var(--dim)}
+  code{font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background:#0e141d;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:#c9d6ee}
+  pre{margin:0;background:#0d121a;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto}
+  pre code{background:none;border:0;padding:0;color:#cfe0ff;font-size:13px;line-height:1.8}
+
+  footer{padding:44px 0 56px;color:var(--dim2);font-size:12.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+  footer a{color:var(--dim)}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><span class="dot">🔦</span> 聚光灯 · SPOTLIGHT STUDIO</div>
+    <nav>
+      <a href="#what">是什么</a>
+      <a href="#parts">四块拼图</a>
+      <a href="#shots">界面</a>
+      <a href="#flow">怎么跑</a>
+      <a href="#tech">技术</a>
+      <a href="#run">本地运行</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i> 本地优先 · Flask + SQLite · 一条龙出片</span>
+    <h1>一句需求进，<span>成片 MP4 出</span></h1>
+    <p class="sub">
+      聚光灯是一套跑在自己电脑上的 AI 短剧生产流水线：<b>剧本 → 分镜脚本 → 素材图 → 逐镜出片 → 配音字幕 → 合成导出</b>，
+      六步走完直接拿到能发平台的成片。素材、成片、账号数据全部留在本地磁盘。
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#shots">看界面 →</a>
+      <a class="btn" href="#flow">三步跑通</a>
+      <a class="btn" href="#run">本地启动</a>
+    </div>
+    <div class="facts">
+      <span>服务端口 <b>5175</b></span>
+      <span>流水线 <b>6 步</b></span>
+      <span>题材风格 <b>8 种</b></span>
+      <span>画布风格组合 <b>72 套</b></span>
+      <span>出片计费 <b>25 分 / 5 秒</b></span>
+    </div>
+  </div>
+</div>
+
+<section id="what">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i> 为什么是本地</span>
+      <h2 style="margin-top:12px">素材不上云，账算得清</h2>
+      <p>短剧生产的素材量很大（人物、场景、道具、分镜图、逐镜视频），上传云端既慢又贵。聚光灯把模型调用做成"端点 + 密钥"的薄封装，其余全部在本地完成。</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal"><div class="ico">🔒</div><h3>素材不出本机</h3><p>剧本、参考图、成片都存在自己盘里；数据库是单文件 SQLite，停服务拷走 <code>data/</code> 就是完整备份。</p></div>
+      <div class="card reveal"><div class="ico">⏱</div><h3>按秒计费，不打包卖</h3><p>出片按「25 分 / 5 秒」向上取整计费，5 镜 × 12 秒 = 375 分，预估在建任务前就显示在按钮旁边，不会跑完才发现扣多了。</p></div>
+      <div class="card reveal"><div class="ico">🧩</div><h3>一套人、一套景、一套声</h3><p>素材图先定人物与场景，分镜图和逐镜视频都引用同一批素材，避免"每一镜换一张脸"。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="parts">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i> 四块拼图</span>
+      <h2 style="margin-top:12px">从一句话到一条片，四个入口</h2>
+      <p>四个页面共用一套账号、积分和任务轨道，可以按熟练度选入口：想快就用制片台，想控就用分镜工坊，想折腾就用无限画布。</p>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal">
+        <div class="ico">🎬</div><h3>制片台</h3>
+        <p>首页即工作台。写一句需求、挑题材风格和镜头参数，点「开始生成」。</p>
+        <ul><li>提示词优化 / 中英互译</li><li>流水线进度实时可见</li><li>一键续跑、复用已出视频</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="ico">🎞</div><h3>分镜工坊</h3>
+        <p>五步走：剧本需求 → 分镜脚本 → 素材图 → 分镜图 → 出片，每一步都能改。</p>
+        <ul><li>脚本多次生成留历史版本</li><li>人物 / 场景 / 道具分开管</li><li>漫画式排版可选单双列</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="ico">🕸</div><h3>无限画布</h3>
+        <p>节点式编排，文本、图片、视频、音频、3D、合成都能拖上画布连线。</p>
+        <ul><li>画布 Agent 一句话摆节点</li><li>12 题材 × 6 画风 = 72 套</li><li>节点可单独运行看效果</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="ico">🪙</div><h3>积分超市</h3>
+        <p>套餐充值、邀请码返利、充值订单审核，一套账自己管。</p>
+        <ul><li>体验 / 标准 / 创作 / 工作室 四档</li><li>邀请人返 50 分 / 人</li><li>超管不计费</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i> 界面</span>
+      <h2 style="margin-top:12px">真实界面截图</h2>
+      <p>下面是本地 1280×960 窗口的实拍，不是设计稿。</p>
+    </div>
+    <div class="grid" style="gap:18px">
+      <div class="shot reveal">
+        <img src="assets/home.jpg" alt="聚光灯 · 制片台首页" loading="lazy" width="1280" height="960">
+        <div class="cap"><b>制片台 · 剧本需求</b>题材风格用缩略图选，选中后配音音色与配音风格自动跟着切；按钮右侧就是本单预估分数。</div>
+      </div>
+      <div class="grid g2" style="gap:18px">
+        <div class="shot reveal">
+          <img src="assets/board.jpg" alt="分镜工坊" loading="lazy" width="1280" height="960">
+          <div class="cap"><b>分镜工坊</b>五步流程横向铺开，剧本、脚本、素材、分镜图逐段确认。</div>
+        </div>
+        <div class="shot reveal">
+          <img src="assets/canvas.jpg" alt="无限画布" loading="lazy" width="1280" height="960">
+          <div class="cap"><b>无限画布</b>右侧栏「美术风格」双轴图选：12 种题材 × 6 种画风。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i> 三步跑通</span>
+      <h2 style="margin-top:12px">不需要懂模型，也不需要剪</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>写一句需求</h3><p>比如「制作 60 秒治愈都市短剧《最后一盏灯》，女主小晚，雨夜写字楼」。可以点优化提示词让它自己补细节。</p></div>
+      <div class="step reveal"><h3>确认分镜与素材</h3><p>生成分镜脚本后逐镜看一遍，把人物、场景、道具定下来；不满意就重生成某一镜，其余不动。</p></div>
+      <div class="step reveal"><h3>一键出片</h3><p>逐镜出视频、合成配音与字幕，最后导出 MP4。断在哪一步就从哪一步续跑，不会整片重做。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="styles">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i> 题材风格</span>
+      <h2 style="margin-top:12px">八种题材，一眼看得出区别</h2>
+      <p>每种风格配一张示意图（同一位女主、同一半身构图，只换光线、色调和场景），选风格不用靠想象。</p>
+    </div>
+    <div class="styles">
+      <div class="sty"><img src="assets/styles/healing.jpg" alt="治愈都市" loading="lazy"><span>治愈都市</span></div>
+      <div class="sty"><img src="assets/styles/ancient.jpg" alt="古风仙侠" loading="lazy"><span>古风仙侠</span></div>
+      <div class="sty"><img src="assets/styles/comedy.jpg" alt="沙雕搞笑" loading="lazy"><span>沙雕搞笑</span></div>
+      <div class="sty"><img src="assets/styles/family.jpg" alt="亲情温情" loading="lazy"><span>亲情温情</span></div>
+      <div class="sty"><img src="assets/styles/hot.jpg" alt="热血燃向" loading="lazy"><span>热血燃向</span></div>
+      <div class="sty"><img src="assets/styles/scifi.jpg" alt="科幻未来" loading="lazy"><span>科幻未来</span></div>
+      <div class="sty"><img src="assets/styles/suspense.jpg" alt="悬疑惊悚" loading="lazy"><span>悬疑惊悚</span></div>
+      <div class="sty"><img src="assets/styles/workplace.jpg" alt="职场爽剧" loading="lazy"><span>职场爽剧</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="tech">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i> 技术构成</span>
+      <h2 style="margin-top:12px">四个依赖，全部可替换</h2>
+      <p>没有重型框架：Flask 起页面、SQLite 存账、ffmpeg 做合成，模型侧全部走 HTTP 端点，换供应商只改 <code>config.json</code>。</p>
+    </div>
+    <table class="tbl reveal">
+      <tr><th>层</th><th>用什么</th><th>干什么</th></tr>
+      <tr><td>Web</td><td>Flask（自带服务器，threaded）</td><td>六个页面 + JSON 接口，只监听本机 5175</td></tr>
+      <tr><td>数据</td><td>SQLite 单文件（WAL）</td><td>账号、积分、流水、充值订单、收款凭证</td></tr>
+      <tr><td>文本 / 图片 / 视频</td><td>Agnes 系端点（文本 3.0、图片 2.5、视频 2.5）</td><td>剧本、分镜、素材图、逐镜视频</td></tr>
+      <tr><td>配音 / 字幕 / 合成</td><td>edge-tts · 内置字幕 · ffmpeg</td><td>旁白、SRT、拼接与导出</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="run">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><i></i> 本地运行</span>
+      <h2 style="margin-top:12px">三行命令起来</h2>
+      <p>需要 Python 3.10+ 与 ffmpeg；首次启动会自动建库并种超管账号。</p>
+    </div>
+    <div class="grid g2">
+      <pre class="reveal"><code>cd 聚光灯短剧制片台
+py app.py
+# 浏览器打开 http://127.0.0.1:5175</code></pre>
+      <div class="card reveal">
+        <h3>运维要点</h3>
+        <ul>
+          <li>改模板 / 静态文件后要重启，Flask 会缓存</li>
+          <li>备份只需拷 <code>data/</code>、<code>projects/</code>、<code>jobs/</code>、<code>config.json</code></li>
+          <li>每日 03:00 自动备份数据库与任务产物，留 7 天</li>
+          <li>测试脚本必须把任务目录指向临时位置</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 聚光灯 SPOTLIGHT STUDIO · 本地短剧制片台</div>
+    <div>代码托管 Gitee（私有）· 本页由 GitHub Pages 托管</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in')}); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
+</body>
+</html>
